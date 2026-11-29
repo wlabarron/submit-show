@@ -43,7 +43,7 @@ require_once __DIR__ . '/../scripts/formHandler.php';
                     <?php
                         $shows = json_decode(file_get_contents("shows.json"), true);
                         foreach ($shows as $show) {
-                            if (!empty($show["presenter"])){
+                            if (!empty($show["id"]) && !empty($show["presenter"]) && !empty($show["name"])) {
                                 echo "<option value='" . $show["id"] . "' data-presenter='" . $show["presenter"] . "'>" . $show["name"] . "</option>";
                             }
                         }
