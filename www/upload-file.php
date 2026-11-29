@@ -98,6 +98,7 @@ $config = require __DIR__ . '/../config.php';
             // Display error if something goes wrong in the file upload
             uploader.on('fileError', function (file, message) {
                 submitButton.hidden = false;
+                showFileInput.disabled = false;
                 progressContainer.hidden = true;
                 uploadErrorBody.innerText = message;
                 uploadErrorContainer.hidden = false;
@@ -117,6 +118,7 @@ $config = require __DIR__ . '/../config.php';
             
             // hide submit button and show progress instead
             submitButton.hidden = true;
+            showFileInput.disabled = true;
             progressContainer.hidden = false;
             progressContainer.focus();
             

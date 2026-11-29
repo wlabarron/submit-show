@@ -127,7 +127,10 @@ function publishShow(array $show, array $config, Storage $storage, Database $dat
     }
 
     // set up curl
-    $curl = curl_init('https://api.mixcloud.com/upload/?access_token=' . $config["mixcloudAccessToken"]);
+    $curl = curl_init('https://upload-api.mixcloud.com/');
+    curl_setopt($curl, CURLOPT_HTTPHEADER, [
+        'Authorization: Bearer ' . $config["mixcloudAccessToken"]
+    ]);
     curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($curl, CURLOPT_POSTFIELDS, $postData);
 
