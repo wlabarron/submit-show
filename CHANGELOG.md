@@ -6,6 +6,13 @@
 4. Complete any additional steps specific to the version you're upgrading to *and all versions in between* (see below).
 5. Re-enable your cron job.
 
+## v2.1.2
+In this release:
+* If a show in the show data JSON file is missing its ID, name, or presenter, it won't be available to select in the dropdown on the first page of the submission flow.
+* Once a file upload has started, it is no longer possible to re-open the file picker unless the upload stops with an error.
+* The Mixcloud API endpoint has been updated, adding support for personal access tokens.
+* Various dependencies have been updated.
+
 ## v2.1.1
 In this release:
 * Various dependencies have been updated, including `php-saml` to resolve security vulnerability CVE-2025-66475.
